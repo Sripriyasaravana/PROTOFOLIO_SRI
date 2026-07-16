@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sripriya Saravanan — Data Science &amp; UI/UX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EC;
+    --paper-line:#E4DFCF;
+    --ink:#22303A;
+    --ink-soft:#5B6B72;
+    --teal:#2F6F62;
+    --teal-deep:#204C43;
+    --mustard:#C9932C;
+    --card:#FFFDF8;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    background-image:
+      radial-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size:22px 22px;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--mustard); color:var(--ink);}
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,244,236,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .nav-mark{font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; letter-spacing:-0.01em;}
+  .nav-mark span{color:var(--teal);}
+  .nav-links{display:flex; gap:28px; list-style:none;}
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.06em; text-decoration:none; color:var(--ink-soft);
+    padding-bottom:4px; border-bottom:2px solid transparent; transition:all .2s;
+  }
+  .nav-links a:hover{color:var(--teal); border-color:var(--teal);}
+  .nav-toggle{display:none; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer;}
+  .nav-toggle span{width:22px; height:2px; background:var(--ink);}
+
+  /* HERO */
+  .hero{padding:110px 0 90px; position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.08em;
+    color:var(--teal-deep); background:#EAF2EE; border:1px solid #CFE2D8;
+    padding:6px 12px; border-radius:100px; margin-bottom:26px; text-transform:uppercase;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--mustard); display:inline-block;}
+  h1.display{
+    font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.02em;
+    font-size:clamp(2.4rem, 6vw, 4.2rem); line-height:1.04; max-width:760px;
+  }
+  h1.display em{
+    font-style:normal; color:var(--teal);
+    background:linear-gradient(180deg, transparent 62%, #CFE2D8 62%);
+  }
+  .hero-sub{
+    margin-top:22px; font-size:1.08rem; color:var(--ink-soft); max-width:560px; line-height:1.6;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem; text-decoration:none;
+    padding:12px 22px; border-radius:8px; letter-spacing:0.02em; transition:all .2s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-deep); transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  .hero-frame{
+    margin-top:64px; border:1.5px solid var(--ink); border-radius:var(--radius);
+    background:var(--card); padding:26px 28px; position:relative;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .hero-frame .corner{position:absolute; width:10px; height:10px; border:1.5px solid var(--teal);}
+  .corner.tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+  .corner.tr{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .corner.bl{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .corner.br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+  .stat b{display:block; font-family:'Fraunces', serif; font-size:1.7rem; color:var(--ink);}
+  .stat span{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; text-transform:uppercase; color:var(--ink-soft); letter-spacing:0.04em;}
+
+  /* SECTION HEADERS */
+  section{padding:80px 0;}
+  .sec-label{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--teal-deep);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; display:block;
+  }
+  .sec-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(1.7rem,3.5vw,2.4rem);
+    letter-spacing:-0.01em; margin-bottom:36px;
+  }
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:start;}
+  .about-grid p{color:var(--ink-soft); line-height:1.75; font-size:1.02rem; margin-bottom:16px;}
+  .about-card{
+    border:1px solid var(--paper-line); background:var(--card); border-radius:var(--radius);
+    padding:24px;
+  }
+  .about-card h4{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--teal-deep); margin-bottom:12px;}
+  .about-card ul{list-style:none; font-size:0.92rem; color:var(--ink-soft); line-height:1.9;}
+  .lang-row{display:flex; justify-content:space-between; font-size:0.92rem; padding:6px 0; border-bottom:1px dashed var(--paper-line);}
+  .lang-row:last-child{border-bottom:none;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;}
+  .skill-card{
+    border:1px solid var(--paper-line); background:var(--card); border-radius:var(--radius);
+    padding:22px; transition:transform .25s, border-color .25s;
+  }
+  .skill-card:hover{transform:translateY(-4px); border-color:var(--teal);}
+  .skill-card .num{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--mustard); letter-spacing:0.05em;}
+  .skill-card h3{font-family:'Fraunces', serif; font-size:1.15rem; margin:8px 0 12px; font-weight:600;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.74rem; background:#EFEBDD;
+    border:1px solid var(--paper-line); padding:4px 10px; border-radius:6px; color:var(--ink-soft);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--paper-line);}
+  .tl-item{position:relative; padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:12px; height:12px;
+    background:var(--paper); border:2.5px solid var(--teal); border-radius:50%;
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:var(--teal-deep); text-transform:uppercase; letter-spacing:0.05em;}
+  .tl-item h3{font-family:'Fraunces', serif; font-size:1.25rem; margin:6px 0 4px;}
+  .tl-item .loc{font-size:0.85rem; color:var(--ink-soft); margin-bottom:10px; font-style:italic;}
+  .tl-item ul{padding-left:18px; color:var(--ink-soft); line-height:1.75; font-size:0.96rem;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;}
+  .proj-card{
+    position:relative; border:1.5px solid var(--ink); border-radius:var(--radius);
+    background:var(--card); padding:24px; transition:transform .25s, box-shadow .25s;
+  }
+  .proj-card:hover{transform:translateY(-5px); box-shadow:6px 6px 0 var(--teal);}
+  .proj-card .corner{position:absolute; width:9px; height:9px; border:1.5px solid var(--mustard);}
+  .proj-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; text-transform:uppercase;
+    color:var(--mustard); letter-spacing:0.06em; margin-bottom:10px; display:block;
+  }
+  .proj-card h3{font-family:'Fraunces', serif; font-size:1.2rem; margin-bottom:10px; font-weight:600;}
+  .proj-card p{color:var(--ink-soft); font-size:0.93rem; line-height:1.65; margin-bottom:14px;}
+
+  /* CONTACT */
+  .contact-box{
+    border:1.5px solid var(--ink); border-radius:var(--radius); background:var(--card);
+    padding:44px; text-align:center; position:relative;
+  }
+  .contact-box h2{font-family:'Fraunces', serif; font-size:clamp(1.6rem,4vw,2.3rem); margin-bottom:14px;}
+  .contact-box p{color:var(--ink-soft); margin-bottom:26px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--paper-line); padding:28px 0; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-soft);
+  }
+
+  @media (max-width:760px){
+    .nav-links{position:fixed; top:64px; left:0; right:0; background:var(--paper); flex-direction:column;
+      padding:20px 28px; border-bottom:1px solid var(--paper-line); transform:translateY(-140%); transition:transform .3s; gap:16px;}
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:flex;}
+    .hero-frame{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">sripriya<span>.</span>saravanan</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Available for data science &amp; frontend roles</span>
+    <h1 class="display">Turning messy data into <em>interfaces</em> people actually understand.</h1>
+    <p class="hero-sub">I'm Sripriya Saravanan — a Data Science intern and B.Tech AI &amp; Data Science student who moves comfortably between analysis and design: from web scraping and visualization to Figma wireframes and React builds.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="mailto:sripriyasaravanan849@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="hero-frame reveal">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="stat"><b>8.5</b><span>CGPA / 10</span></div>
+      <div class="stat"><b>5+</b><span>Projects shipped</span></div>
+      <div class="stat"><b>1 yr</b><span>Industry internship</span></div>
+      <div class="stat"><b>2</b><span>Domains — data &amp; design</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="sec-label">01 — About</span>
+    <h2 class="sec-title reveal">Where analysis meets design</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm currently pursuing my B.Tech in Artificial Intelligence and Data Science at Nandha Engineering College, Erode, with a CGPA of 8.5/10. Over the past year, I've built a habit of pairing technical rigor with design sense — I'm as comfortable cleaning a dataset and scraping the web as I am wireframing a flow in Figma.</p>
+        <p>My internship at Training Trains gave me hands-on exposure to data analysis, visualization, and preprocessing pipelines, while working closely with cross-functional teams to ship scalable solutions. Outside of core data work, I've built full-stack apps, a Java-based tender management system, and even a couple of hardware projects for pedestrian safety and home automation.</p>
+        <p>I'm looking to bring that same range — data fluency, interface craft, and a builder's instinct — to a team working on projects that matter.</p>
+      </div>
+      <div class="about-card reveal">
+        <h4>Languages</h4>
+        <div class="lang-row"><span>Tamil</span><span class="mono">Native</span></div>
+        <div class="lang-row"><span>English</span><span class="mono">Advanced</span></div>
+        <h4 style="margin-top:22px;">Courses</h4>
+        <ul>
+          <li>Frontend Developer — LinkedIn Learning</li>
+          <li>UI/UX Design — LinkedIn Learning</li>
+        </ul>
+        <h4 style="margin-top:22px;">Beyond the desk</h4>
+        <ul>
+          <li>Throwball · Volleyball · Kabaddi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="sec-label">02 — Skills</span>
+    <h2 class="sec-title reveal">What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="num">/ design</span>
+        <h3>UI/UX Design</h3>
+        <div class="tag-row">
+          <span class="tag">Figma</span><span class="tag">Wireframing</span>
+          <span class="tag">Prototyping</span><span class="tag">User Research</span>
+          <span class="tag">Interaction Design</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="num">/ build</span>
+        <h3>Programming &amp; Frontend</h3>
+        <div class="tag-row">
+          <span class="tag">Java</span><span class="tag">HTML</span>
+          <span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">React.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="num">/ data</span>
+        <h3>Data Handling</h3>
+        <div class="tag-row">
+          <span class="tag">Data Visualization</span><span class="tag">Web Scraping</span>
+          <span class="tag">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="num">/ tools</span>
+        <h3>Tools &amp; Platforms</h3>
+        <div class="tag-row">
+          <span class="tag">GitHub</span><span class="tag">VS Code</span>
+          <span class="tag">Figma</span><span class="tag">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="sec-label">03 — Experience</span>
+    <h2 class="sec-title reveal">Where I've worked</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-date">Jun 2025 – Jul 2025</span>
+        <h3>Data Science Intern, Training Trains</h3>
+        <div class="loc">Perundurai, Tamil Nadu</div>
+        <ul>
+          <li>Hands-on experience in data analysis and visualization</li>
+          <li>Worked on web scraping and preprocessing datasets</li>
+          <li>Collaborated with cross-functional teams to build scalable solutions</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-date">Ongoing</span>
+        <h3>B.Tech, Artificial Intelligence &amp; Data Science</h3>
+        <div class="loc">Nandha Engineering College, Erode · CGPA 8.5/10</div>
+        <ul>
+          <li>Coursework spanning ML, data structures, and applied AI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="sec-label">04 — Projects</span>
+    <h2 class="sec-title reveal">Things I've built</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <span class="corner tl" style="top:-1px;left:-1px;border-right:none;border-bottom:none;"></span>
+        <span class="corner tr" style="top:-1px;right:-1px;border-left:none;border-bottom:none;"></span>
+        <span class="proj-tag">Full-stack · Java</span>
+        <h3>Tender Management System</h3>
+        <p>A Java-based application to manage tender creation, submission, approval, and tracking — with user authentication and secure database integration.</p>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner tl" style="top:-1px;left:-1px;border-right:none;border-bottom:none;"></span>
+        <span class="corner tr" style="top:-1px;right:-1px;border-left:none;border-bottom:none;"></span>
+        <span class="proj-tag">Full-stack · Healthcare</span>
+        <h3>Family Medical Record Tracking System</h3>
+        <p>A full-stack web app to securely store and manage family medical records — including appointment scheduling and medical history tracking.</p>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner tl" style="top:-1px;left:-1px;border-right:none;border-bottom:none;"></span>
+        <span class="corner tr" style="top:-1px;right:-1px;border-left:none;border-bottom:none;"></span>
+        <span class="proj-tag">Python · Computer Vision</span>
+        <h3>Image Color Analysis</h3>
+        <p>A Python application that identifies and analyzes dominant colors from images, applying basic image processing for detection and visualization.</p>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner tl" style="top:-1px;left:-1px;border-right:none;border-bottom:none;"></span>
+        <span class="corner tr" style="top:-1px;right:-1px;border-left:none;border-bottom:none;"></span>
+        <span class="proj-tag">Hardware · Safety</span>
+        <h3>Smart Pedestrian Crossing &amp; Alert System</h3>
+        <p>A sensor-based pedestrian crossing system with automatic vehicle alerts, designed to improve pedestrian safety through automated warnings.</p>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="corner tl" style="top:-1px;left:-1px;border-right:none;border-bottom:none;"></span>
+        <span class="corner tr" style="top:-1px;right:-1px;border-left:none;border-bottom:none;"></span>
+        <span class="proj-tag">Hardware · Automation</span>
+        <h3>Clap Switch</h3>
+        <p>A clap-operated switching system built with sound sensors and relay circuits — a small, functional demo of home automation basics.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <span class="corner tl" style="position:absolute;top:-1px;left:-1px;width:12px;height:12px;border:1.5px solid var(--teal);border-right:none;border-bottom:none;"></span>
+      <span class="corner br" style="position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border:1.5px solid var(--teal);border-left:none;border-top:none;"></span>
+      <h2>Let's build something together</h2>
+      <p>Open to data science, frontend, and UI/UX opportunities — Erode, Tamil Nadu &amp; remote.</p>
+      <div class="contact-links">
+        <a href="mailto:sripriyasaravanan849@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="tel:+916384226849" class="btn btn-ghost">+91 63842 26849</a>
+        <a href="https://github.com/Sripriyasaravana" target="_blank" class="btn btn-ghost">GitHub</a>
+        <a href="https://leetcode.com/u/sripriya_saravanan_05/" target="_blank" class="btn btn-ghost">LeetCode</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Sripriya Saravanan · Built with intent, not a template.</div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
